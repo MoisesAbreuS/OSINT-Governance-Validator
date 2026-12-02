@@ -1,0 +1,118 @@
+{
+  "name": "Investigation",
+  "type": "object",
+  "properties": {
+    "analista": {
+      "type": "string",
+      "description": "Analista responsable que solicita y ejecuta la investigaci\u00f3n"
+    },
+    "tipo_investigacion": {
+      "type": "string",
+      "enum": [
+        "analisis_amenazas",
+        "investigacion_fraude",
+        "monitoreo_reputacion",
+        "inteligencia_competitiva",
+        "ciberseguridad",
+        "otros"
+      ],
+      "description": "Tipo de investigaci\u00f3n OSINT"
+    },
+    "objetivo": {
+      "type": "string",
+      "description": "Declaraci\u00f3n de finalidad de la investigaci\u00f3n (RGPD art. 5(1)(b))"
+    },
+    "fuente": {
+      "type": "string",
+      "enum": [
+        "redes_sociales",
+        "dark_web",
+        "foros",
+        "repositorios",
+        "otros"
+      ],
+      "description": "Fuente de informaci\u00f3n principal"
+    },
+    "nivel_riesgo": {
+      "type": "string",
+      "enum": [
+        "bajo",
+        "medio",
+        "alto"
+      ],
+      "default": "bajo",
+      "description": "Nivel de riesgo estimado"
+    },
+    "datos_personales": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indica si se recopilan datos personales"
+    },
+    "automatizado": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indica si existe procesamiento automatizado"
+    },
+    "base_juridica_documentada": {
+      "type": "boolean",
+      "default": false,
+      "description": "Indica si existe base jur\u00eddica documentada"
+    },
+    "base_juridica_descripcion": {
+      "type": "string",
+      "description": "Descripci\u00f3n opcional de la base jur\u00eddica"
+    },
+    "resultado": {
+      "type": "string",
+      "enum": [
+        "APROBADO",
+        "APROBADO_CON_CONTROLES",
+        "NO_APROBADO"
+      ],
+      "description": "Resultado de la evaluaci\u00f3n del motor de reglas"
+    },
+    "reglas_aplicadas": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Reglas activadas con descripci\u00f3n, condici\u00f3n y fundamento normativo"
+    },
+    "controles_requeridos": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Controles requeridos con la regla que los origin\u00f3 y su fundamento"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "activo",
+        "archivado"
+      ],
+      "default": "activo",
+      "description": "Estado de la investigaci\u00f3n"
+    },
+    "version": {
+      "type": "integer",
+      "default": 1,
+      "description": "N\u00famero de versi\u00f3n de la investigaci\u00f3n (inmutabilidad de evaluaciones)"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "Identificador de la versi\u00f3n anterior de la investigaci\u00f3n"
+    },
+    "is_latest": {
+      "type": "boolean",
+      "default": true,
+      "description": "Indica si es la versi\u00f3n m\u00e1s reciente de la cadena de versiones"
+    }
+  },
+  "required": [
+    "analista",
+    "tipo_investigacion",
+    "objetivo",
+    "fuente"
+  ]
+}

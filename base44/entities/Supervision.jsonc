@@ -1,0 +1,36 @@
+{
+  "name": "Supervision",
+  "type": "object",
+  "properties": {
+    "investigacion_id": {
+      "type": "string",
+      "description": "Identificador de la investigaci\u00f3n supervisada"
+    },
+    "supervisor": {
+      "type": "string",
+      "description": "Supervisor que realiza la revisi\u00f3n humana"
+    },
+    "fecha": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha de la supervisi\u00f3n"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "aprobada",
+        "rechazada",
+        "correcciones_solicitadas"
+      ],
+      "description": "Decisi\u00f3n de supervisi\u00f3n humana"
+    },
+    "comentario": {
+      "type": "string",
+      "description": "Comentario del supervisor"
+    }
+  },
+  "required": [
+    "supervisor",
+    "decision"
+  ]
+}

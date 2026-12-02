@@ -1,0 +1,68 @@
+{
+  "name": "ValidationRule",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "C\u00f3digo identificador de la regla (R1\u2013R6)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre descriptivo de la regla"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripci\u00f3n detallada de la regla de gobernanza"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "legalidad",
+        "minimizacion",
+        "proporcion",
+        "transparencia",
+        "seguridad",
+        "responsabilidad"
+      ],
+      "description": "Categor\u00eda normativa de la regla"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "bloqueante",
+        "control",
+        "recomendacion"
+      ],
+      "default": "control",
+      "description": "Severidad: bloqueante detiene, control requiere medidas, recomendacion orienta"
+    },
+    "result_type": {
+      "type": "string",
+      "enum": [
+        "NO_APROBADO",
+        "APROBADO_CON_CONTROLES",
+        "APROBADO"
+      ],
+      "description": "Resultado que produce la regla al activarse"
+    },
+    "control_requerido": {
+      "type": "string",
+      "description": "Control requerido cuando la regla se activa"
+    },
+    "fundamento": {
+      "type": "string",
+      "description": "Fundamento normativo de la regla"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Indica si la regla est\u00e1 activa"
+    }
+  },
+  "required": [
+    "code",
+    "name",
+    "category",
+    "severity"
+  ]
+}

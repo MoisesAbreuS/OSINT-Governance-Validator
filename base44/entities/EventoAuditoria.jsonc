@@ -1,0 +1,32 @@
+{
+  "name": "EventoAuditoria",
+  "type": "object",
+  "properties": {
+    "investigacion_id": {
+      "type": "string",
+      "description": "Identificador de la investigaci\u00f3n relacionada"
+    },
+    "tipo_evento": {
+      "type": "string",
+      "description": "Tipo de evento auditado"
+    },
+    "descripcion": {
+      "type": "string",
+      "description": "Descripci\u00f3n del evento de auditor\u00eda"
+    },
+    "usuario": {
+      "type": "string",
+      "description": "Usuario que ejecut\u00f3 la acci\u00f3n"
+    }
+  },
+  "required": [
+    "tipo_evento",
+    "descripcion"
+  ],
+  "rls": {
+    "read": true,
+    "create": true,
+    "update": false,
+    "delete": false
+  }
+}
